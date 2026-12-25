@@ -184,8 +184,19 @@ export default {
     /* Page admin */
     if (path === "/admin" || path === "/admin.html") {
       if (env.ASSETS) {
-        const assetUrl = new URL("/admin.html", url);
-        return env.ASSETS.fetch(new Request(assetUrl.toString(), request));
+        /* IMPORTANT : ne pas demander /admin.html à ASSETS.
+           Cloudflare Assets redirige /admin.html -> /admin en 307,
+           ce qui bouclait indéfiniment avec run_worker_first.
+           Demander l'URL canonique /admin sert directement admin.html. */
+        const assetUrl = new URL("/admin", url);
+        const res = await env.ASSETS.fetch(new Request(assetUrl.toString(), request));
+        if ((res.status === 307 || res.status === 308) && res.headers.get("Location")) {
+          const loc = new URL(res.headers.get("Location"), url);
+          if (!loc.pathname.endsWith(".html")) {
+            return env.ASSETS.fetch(new Request(loc.toString(), request));
+          }
+        }
+        return res;
       }
       return new Response("Assets non configurés (binding ASSETS manquant).", { status: 500 });
     }
