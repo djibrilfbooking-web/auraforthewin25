@@ -19,8 +19,11 @@ binding = "ORDERS_KV"
 id = "1918c2a114a247d3994f41789888d4a4"
 
 [vars]
-# Email de notification : à ajouter dans Cloudflare (Settings > Variables and secrets)
-# NOTIFY_EMAIL = "ton@email.com"
+# Ces 2 variables (non secrètes) sont aussi dans le dashboard Cloudflare :
+# elles doivent rester ici pour que les déploiements GitHub ne les écrasent pas.
+ADMIN_USER = "djibril.aftw"
+NOTIFY_EMAIL = "djibrilfbooking@gmail.com"
+# ADMIN_PASSWORD ne va JAMAIS ici : c'est un secret, uniquement dans le dashboard.
 # Expéditeur Resend (par défaut : onboarding@resend.dev, mode test vers ton email)
 # RESEND_FROM = "AURAFORTHEWIN <commandes@ton-domaine.com>"
 
