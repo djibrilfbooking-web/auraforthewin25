@@ -1,0 +1,28 @@
+# AURAFORTHEWIN (AFTW) — Worker Cloudflare (boutique + admin + API)
+# Déploiement : voir GUIDE-CLOUDFLARE-ADMIN.md
+
+name = "auraforthewin25"
+main = "worker.js"
+compatibility_date = "2025-01-01"
+
+# La boutique + la page admin sont servies depuis le dossier ./site
+[assets]
+directory = "./site"
+binding = "ASSETS"
+run_worker_first = ["/api/*", "/admin"]
+
+# Base de données des commandes et du stock (à créer, voir le guide)
+# Commande : wrangler kv namespace create ORDERS_KV
+# puis colle l'id obtenu ci-dessous à la place de REMPLACER_PAR_ID_KV
+[[kv_namespaces]]
+binding = "ORDERS_KV"
+id = "1918c2a114a247d3994f41789888d4a4"
+
+[vars]
+# Email de notification : à ajouter dans Cloudflare (Settings > Variables and secrets)
+# NOTIFY_EMAIL = "ton@email.com"
+# Expéditeur Resend (par défaut : onboarding@resend.dev, mode test vers ton email)
+# RESEND_FROM = "AURAFORTHEWIN <commandes@ton-domaine.com>"
+
+[observability]
+enabled = true

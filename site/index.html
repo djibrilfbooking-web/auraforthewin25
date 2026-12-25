@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AURAFORTHEWIN (AFTW) — Streetwear · Sénégal · Est. 2025</title>
+<meta name="description" content="AURAFORTHEWIN (AFTW) — streetwear lancé en 2025 au Sénégal. Coupes minimalistes, détails soignés. Paiement Wave. L'allure fait la différence.">
+<link rel="icon" href="assets/logo-aftw.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="splash" aria-hidden="true">
+  <img src="assets/logo-aftw-white.png" alt="">
+  <div class="splash-name">AURAFORTHEWIN</div>
+  <div class="splash-sub">AFTW ✦ Est. 2025 ✦ Sénégal</div>
+</div>
+
+
+<!-- Logo AFTW : fichier raster ameliore (assets/logo-aftw.png) -->
+
+<div class="topbar">Show your aura through our brand</div>
+
+<header class="site" id="siteHeader">
+  <div class="wrap head-in">
+    <a class="brand" href="#accueil" aria-label="AURAFORTHEWIN — accueil">
+      <img class="logo-img" src="assets/logo-aftw.png" alt="Logo AURAFORTHEWIN (AFTW)">
+      <span class="brand-name">AuraForTheWin<small>Est. 2025 — Sénégal</small></span>
+    </a>
+    <nav class="main" id="nav" aria-label="Navigation principale">
+      <a href="#accueil">Accueil</a>
+      <a href="#boutique">Boutique</a>
+      <a href="#collection">Collection</a>
+      <a href="#a-propos">À propos</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <div style="display:flex;align-items:center;gap:8px">
+      <button class="cart-btn" id="cartBtn" type="button" aria-label="Ouvrir le panier">
+        <span aria-hidden="true">🛒</span><span class="cart-txt">Panier</span><span class="cart-count" id="cartCount">0</span>
+      </button>
+      <button class="burger" id="burger" type="button" aria-label="Menu">☰</button>
+    </div>
+  </div>
+</header>
+
+<main id="viewHome">
+
+  <!-- ============ HERO ============ -->
+  <section class="hero" id="accueil">
+    <div class="wrap hero-in">
+      <div>
+        <span class="eyebrow"><i></i> Streetwear - Worldwide</span>
+        <h1 class="glued-word">AURA<span class="out">FOR</span>THEWIN<span class="thin">l'allure fait la différence</span></h1>
+        <p class="lead">Des coupes minimalistes et des détails soignés, pensés pour le quotidien. Pour ceux qui avancent avec détermination, restent vrais — et n'ont pas besoin de crier pour se faire remarquer.</p>
+        <div class="hero-cta">
+          <a class="btn btn-w" href="#boutique">Découvrir la boutique ↓</a>
+          <a class="btn btn-o" href="#collection">La première collection ✦</a>
+        </div>
+        <div class="hero-meta">
+          <div><b>08</b><span>Pièces</span></div>
+          <div><b>2025</b><span>Est. — Sénégal</span></div>
+          <div><b>Wave</b><span>Paiement mobile</span></div>
+        </div>
+      </div>
+      <div class="hero-visual" id="heroVisual">
+        <img class="hero-logo hero-logo-img" src="assets/logo-aftw-white.png" alt="" aria-hidden="true">
+        <div class="hero-card hc1"><img src="assets/img/05-camo-zip-hoodie-cutout.webp" alt="Camo Zip Hoodie AURAFORTHEWIN"></div>
+        <div class="hero-card hc2"><img src="assets/img/01-black-crochet-beanie-cutout.webp" alt="Black Crochet Beanie AURAFORTHEWIN"></div>
+        <div class="hero-card hc3"><img src="assets/img/04-black-waffle-henley-cutout.webp" alt="Black Waffle Henley AURAFORTHEWIN"></div>
+        <span class="hero-badge">✦ AFTW — Est. 2025</span>
+      </div>
+    </div>
+    <div class="hero-giant" aria-hidden="true">AFTW</div>
+  </section>
+
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee-track">
+      <span>Auraforthewin</span><span class="s">✦</span><span>AFTW</span><span class="s">✦</span><span>Est. 2025</span><span class="s">✦</span><span>Sénégal</span><span class="s">✦</span><span>L'allure fait la différence</span><span class="s">✦</span><span>Paiement Wave</span><span class="s">✦</span>
+      <span>Auraforthewin</span><span class="s">✦</span><span>AFTW</span><span class="s">✦</span><span>Est. 2025</span><span class="s">✦</span><span>Sénégal</span><span class="s">✦</span><span>L'allure fait la différence</span><span class="s">✦</span><span>Paiement Wave</span><span class="s">✦</span>
+    </div>
+  </div>
+
+  <!-- ============ BOUTIQUE ============ -->
+  <section class="blk" id="boutique">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div>
+          <p class="kicker">La boutique</p>
+          <h2 class="title">Toutes les <em>pièces</em></h2>
+        </div>
+        <div>
+          <p class="sec-sub" id="gridCount">8 pièces</p>
+          <div class="filters" style="margin-top:14px" role="tablist" aria-label="Filtrer les produits">
+            <button class="f-btn active" type="button" data-filter="tous">Tous</button>
+            <button class="f-btn" type="button" data-filter="hauts">Hauts</button>
+            <button class="f-btn" type="button" data-filter="bas">Bas</button>
+            <button class="f-btn" type="button" data-filter="accessoires">Accessoires</button>
+          </div>
+        </div>
+      </div>
+      <div class="grid" id="grid"></div>
+      <p class="note-sm" style="margin-top:26px">Choisis ta taille sur la carte, puis « Ajouter ». Clique sur une photo pour l'aperçu rapide (devant / dos quand disponible).</p>
+    </div>
+  </section>
+
+  <!-- ============ COLLECTION (une seule rubrique) ============ -->
+  <section class="blk collection" id="collection">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div>
+          <p class="kicker">Première collection</p>
+          <h2 class="title">Redemption</h2>
+          <img class="coll-logo-img" src="assets/logo-aftw-white.png" alt="AURAFORTHEWIN">
+        </div>
+        <p class="sec-sub">La première collection AURAFORTHEWIN : 8 pièces aux coupes minimalistes et aux détails soignés — le point de départ de la marque.</p>
+      </div>
+      <div class="coll-grid">
+        <div class="coll-visual reveal">
+          <img id="collImg" src="assets/img/08-redemption-longsleeve-front.webp" alt="Redemption Long Sleeve — devant et dos">
+          <div class="coll-toggle" role="tablist" aria-label="Voir le devant ou le dos">
+            <button type="button" data-view="1" class="active">Devant</button>
+            <button type="button" data-view="2">Dos</button>
+          </div>
+        </div>
+        <div class="reveal d1">
+          <p class="coll-p">Haut blanc manches longues : le logo AFTW en petite broderie poitrine devant, et un grand imprimé dos. La pièce signature de cette première collection — portée ici avec le complet de la boutique.</p>
+          <ul class="coll-list">
+            <li><b>01 — Black Crochet Beanie</b><span>6 000 FCFA</span></li>
+            <li><b>02 — White Crochet Beanie</b><span>6 000 FCFA</span></li>
+            <li><b>03 — Pink Waffle Henley</b><span>12 000 FCFA</span></li>
+            <li><b>04 — Black Waffle Henley</b><span>12 000 FCFA</span></li>
+            <li><b>05 — Camo Zip Hoodie</b><span>13 000 FCFA</span></li>
+            <li><b>06 — Black Sweat Shorts</b><span>7 000 FCFA</span></li>
+            <li><b>07 — Grey Sweat Shorts</b><span>7 000 FCFA</span></li>
+            <li><b>08 — Redemption Long Sleeve</b><span>10 000 FCFA</span></li>
+          </ul>
+          <button class="btn btn-w" id="collBuy" type="button">Ajouter le Long Sleeve au panier — 10 000 FCFA</button>
+          <div class="coll-count">
+            <div><b>08</b><span>Pièces</span></div>
+            <div><b>M — XXL</b><span>Tailles selon pièce</span></div>
+            <div><b>Wave</b><span>Paiement</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ À PROPOS ============ -->
+  <section class="blk manifesto" id="a-propos">
+    <div class="wrap">
+      <p class="kicker reveal" style="justify-content:center">La marque</p>
+      <h2 class="big reveal d1">Ce n'est pas juste le vêtement qui compte, c'est <em>la prestance</em> et l'assurance que tu as en le portant.</h2>
+      <p class="reveal d2">AURAFORTHEWIN est née d'une envie simple : proposer du streetwear qui a du caractère, sans en faire trop.</p>
+      <div class="principles">
+        <div class="principle reveal"><span class="ic">✦</span><h3>Caractère</h3><p>Des pièces qui ont une présence — sans logos criards ni effets inutiles. L'allure parle d'elle-même.</p></div>
+        <div class="principle reveal d1"><span class="ic">◎</span><h3>Minimalisme soigné</h3><p>Entre coupes épurées et détails travaillés, chaque pièce est pensée pour le quotidien.</p></div>
+        <div class="principle reveal d2"><span class="ic">⬢</span><h3>Vrai &amp; déterminé</h3><p>Pour ceux qui avancent avec détermination, restent vrais, et n'ont pas besoin de crier pour se faire remarquer.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ SERVICES ============ -->
+  <section style="padding:0 0 96px">
+    <div class="wrap">
+      <div class="services reveal">
+        <div><span class="ic">◉</span><h3>Paiement Wave</h3><p>Scanne le QR Wave au moment du paiement, paie le montant exact, et confirme ta commande en ligne.</p></div>
+        <div><span class="ic">⬣</span><h3>Livraison au Sénégal</h3><p>Dakar, Thiès et tout le pays — ou retrait sur rendez-vous. Le tarif s'affiche avant la confirmation.</p></div>
+        <div><span class="ic">✦</span><h3>Tailles claires</h3><p>Chaque pièce indique ses tailles disponibles (Standard, M–XL, L–XXL) directement sur sa carte.</p></div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- ============ CHECKOUT / PAIEMENT WAVE ============ -->
+<main class="checkout-view" id="viewCheckout">
+  <div class="wrap">
+    <a href="#boutique" class="back-link" id="backShop">← Retour à la boutique</a>
+    <div class="sec-head" style="margin-bottom:28px">
+      <div>
+        <p class="kicker">Finaliser la commande</p>
+        <h2 class="title" style="font-size:clamp(32px,4.5vw,52px)">Paiement <em>Wave</em></h2>
+      </div>
+    </div>
+
+    <div id="coForm">
+      <form id="checkoutForm" onsubmit="return false">
+      <div class="co-grid">
+        <div>
+          <div class="panel">
+            <h3><span class="step-no">1</span> Tes informations</h3>
+            <div class="f-row">
+              <div class="f-field"><label for="fName">Nom complet *</label><input id="fName" type="text" placeholder="Ex. Awa Ndiaye" autocomplete="name"><span class="err-msg">Indique ton nom complet.</span></div>
+              <div class="f-field"><label for="fPhone">Téléphone (Wave) *</label><input id="fPhone" type="tel" placeholder="Ex. 77 000 00 00" autocomplete="tel"><span class="err-msg">Numéro invalide (9 chiffres minimum).</span></div>
+            </div>
+            <div class="f-row">
+              <div class="f-field"><label for="fCity">Ville *</label><input id="fCity" type="text" placeholder="Ex. Dakar" autocomplete="address-level2"><span class="err-msg">Indique ta ville.</span></div>
+              <div class="f-field"><label for="fAddress">Adresse / quartier *</label><input id="fAddress" type="text" placeholder="Ex. Parcelles Assainies, rue 10"><span class="err-msg">Indique une adresse précise.</span></div>
+            </div>
+            <div class="f-field" style="margin-bottom:0"><label for="fNotes">Note (optionnel)</label><textarea id="fNotes" rows="2" placeholder="Précision pour la livraison, créneau de retrait…"></textarea></div>
+          </div>
+
+          <div class="panel">
+            <h3><span class="step-no">2</span> Livraison</h3>
+            <div class="deliv">
+              <label class="opt sel"><span><input type="radio" name="delivery" value="dakar" checked> <b>Livraison — Dakar</b><small>Dakar &amp; proche banlieue</small></span><b>2 000 FCFA</b></label>
+              <label class="opt"><span><input type="radio" name="delivery" value="hors"> <b>Livraison — Hors Dakar</b><small>Thiès, Mbour, Saint-Louis…</small></span><b>3 500 FCFA</b></label>
+              <label class="opt"><span><input type="radio" name="delivery" value="retrait"> <b>Retrait sur rendez-vous</b><small>À convenir avec la marque</small></span><b>0 FCFA</b></label>
+            </div>
+          </div>
+
+          <div class="panel wave-card">
+            <div class="wave-head"><b>Pay with Wave</b><span>Paiement mobile</span></div>
+            <div class="wave-body">
+              <img class="wave-qr" src="assets/wave-qr.webp" alt="QR code de paiement Wave AURAFORTHEWIN">
+              <div class="wave-amount">Montant exact à payer<b id="waveAmount">0 FCFA</b></div>
+              <ul class="wave-steps">
+                <li>Scanne ce QR code avec ton application Wave.</li>
+                <li>Paie <b>exactement</b> le montant affiché ci-dessus.</li>
+                <li>Reviens ici, remplis tes infos et clique sur « Confirmer ma commande ».</li>
+                <li>Envoie la capture du paiement + ta référence de commande à la marque.</li>
+              </ul>
+              <div class="f-field" style="text-align:left;margin-top:20px"><label for="fWaveRef">N° de transaction Wave (optionnel)</label><input id="fWaveRef" type="text" placeholder="Ex. TXN-XXXXXXXX"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel" style="position:sticky;top:96px">
+          <h3><span class="step-no">3</span> Récapitulatif</h3>
+          <div class="recap-items" id="recapItems"></div>
+          <div class="sum-row"><span>Sous-total</span><span id="sumSubtotal">0 FCFA</span></div>
+          <div class="sum-row"><span>Livraison</span><span id="sumDelivery">2 000 FCFA</span></div>
+          <div class="sum-row grand"><span>Total (Wave)</span><span id="sumTotal">0 FCFA</span></div>
+          <button class="btn btn-b co-submit" id="confirmOrder" type="button">✦ J'ai payé — Confirmer ma commande</button>
+          <p class="pay-secure">Paiement sécurisé via Wave · Aucune donnée bancaire n'est collectée sur ce site.</p>
+        </div>
+      </div>
+      </form>
+    </div>
+
+    <div id="coSuccess" style="display:none">
+      <div class="panel success-box">
+        <div class="ok">✓</div>
+        <h4>Commande enregistrée !</h4>
+        <p>Merci ! Ta commande de <b id="successAmount"></b> est enregistrée. Envoie maintenant la capture de ton paiement Wave + cette référence à la marque (WhatsApp / DM) pour valider l'expédition.</p>
+        <span class="order-ref" id="orderRef">Commande AFTW-XXXXXX</span>
+        <div class="success-actions">
+          <button class="btn btn-b" id="copySummary" type="button">Copier le récapitulatif à envoyer</button>
+          <button class="btn btn-o" id="successBack" type="button" style="color:#000;border-color:#000">Retour à la boutique</button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</main>
+
+<!-- ============ FOOTER ============ -->
+<footer class="site" id="contact">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <div class="foot-lockup"><img class="logo-img-footer" src="assets/logo-aftw-white.png" alt="Logo AURAFORTHEWIN (AFTW)"></div>
+        <p>Lancée en 2025 au Sénégal, AURAFORTHEWIN est née d'une envie simple : proposer du streetwear qui a du caractère, sans en faire trop. L'idée derrière le nom ? Ce n'est pas juste le vêtement qui compte, c'est la prestance et l'assurance que tu as en le portant.</p>
+        <p>Entre coupes minimalistes et détails soignés, chaque pièce est pensée pour le quotidien — pour ceux qui avancent avec détermination, restent vrais et n'ont pas besoin de crier pour se faire remarquer.</p>
+        <p>AURAFORTHEWIN. L'allure fait la différence.</p>
+      </div>
+      <div>
+        <h4>Boutique</h4>
+        <ul class="foot-links">
+          <li><a href="#boutique">Toutes les pièces</a></li>
+          <li><a href="#collection">Première collection</a></li>
+          <li><a href="#a-propos">À propos</a></li>
+          <li><a href="#accueil">Accueil</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Commander</h4>
+        <ul class="foot-links">
+          <li>Paiement via Wave (QR)</li>
+          <li>Livraison partout au Sénégal</li>
+          <li>Retrait sur rendez-vous</li>
+          <li>Dakar — Sénégal</li>
+          <li><a href="#boutique">Voir les tailles par pièce ↑</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-giant" aria-hidden="true">AFTW</div>
+    <div class="foot-bottom">
+      <span>© 2025–2026 AURAFORTHEWIN (AFTW) — Est. 2025</span>
+      <span>Dakar · Sénégal ✦ L'allure fait la différence</span>
+    </div>
+  </div>
+</footer>
+
+<!-- ============ PANIER ============ -->
+<div class="overlay" id="overlay"></div>
+<aside class="drawer" id="drawer" aria-label="Panier">
+  <div class="drawer-head">
+    <h3>Ton panier <span id="cartHeadCount"></span></h3>
+    <button class="x-btn" id="cartClose" type="button" aria-label="Fermer le panier">✕</button>
+  </div>
+  <div class="cart-items" id="cartItems"></div>
+  <div class="drawer-foot">
+    <div class="sub-row"><span>Sous-total</span><span id="cartSubtotal">0 FCFA</span></div>
+    <div class="sub-row total"><span>Total</span><span id="cartTotalMirror">0 FCFA</span></div>
+    <button class="btn btn-b" id="goCheckout" type="button">Commander — Paiement Wave →</button>
+    <p class="note-sm">Livraison calculée à l'étape suivante. Paiement via QR Wave.</p>
+  </div>
+</aside>
+
+<!-- ============ MODAL PRODUIT ============ -->
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-label="Détail produit">
+  <div class="overlay" id="modalOverlay"></div>
+  <div class="modal-box">
+    <button class="x-btn" id="modalClose" type="button" aria-label="Fermer">✕</button>
+    <div class="m-img">
+      <img id="mImg" src="" alt="">
+      <div class="m-thumbs" id="mThumbs"></div>
+    </div>
+    <div class="m-body">
+      <p class="kicker" id="mBadge">N°01</p>
+      <h3 id="mName"></h3>
+      <p class="desc" id="mDesc"></p>
+      <div class="m-price" id="mPrice"></div>
+      <p class="m-label">Taille</p>
+      <div class="sizes" id="mSizes"></div>
+      <p class="m-label">Quantité</p>
+      <span class="m-qty"><button type="button" id="mMinus" aria-label="Diminuer">−</button><b id="mQtyVal">1</b><button type="button" id="mPlus" aria-label="Augmenter">+</button></span>
+      <div class="m-actions">
+        <button class="btn btn-b" id="mAdd" type="button">Ajouter au panier ✦</button>
+      </div>
+      <ul class="m-perks">
+        <li>Paiement via Wave (QR code)</li>
+        <li>Livraison au Sénégal ou retrait sur rendez-vous</li>
+        <li>Commande confirmée avec ta référence AFTW</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Admin — AURAFORTHEWIN (AFTW)</title>
+<link rel="icon" href="assets/logo-aftw.png">
+<style>
+:root{--black:#0a0a0a;--white:#fff;--paper:#f6f6f3;--line:#e2e2dc;--muted:#6f6f68;--red:#c0392b;--green:#1e7d46;--amber:#b97a0f;--font:"Archivo","Helvetica Neue",Helvetica,Arial,sans-serif}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:var(--font);background:var(--paper);color:#111;line-height:1.5}
+button{font-family:inherit;cursor:pointer}
+input,select{font-family:inherit}
+.wrap{width:min(1220px,94%);margin-inline:auto}
+[hidden]{display:none!important}
+
+/* Login */
+.login-screen{min-height:100dvh;background:#000;display:grid;place-items:center;padding:20px}
+.login-card{background:#fff;border-radius:22px;padding:38px 34px;width:min(400px,100%);text-align:center;box-shadow:0 30px 80px rgba(0,0,0,.5)}
+.login-card img{width:110px;height:auto;margin:0 auto 8px}
+.login-card h1{font-size:17px;font-weight:900;text-transform:uppercase;letter-spacing:.1em}
+.login-card p{color:var(--muted);font-size:13px;margin:6px 0 22px}
+.f{margin-bottom:13px;text-align:left}
+.f label{display:block;font-size:10px;font-weight:900;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+.f input{width:100%;border:1.5px solid #d7d7cf;border-radius:12px;padding:13px;font-size:15px}
+.f input:focus{outline:none;border-color:#000}
+.err{background:#fdecea;color:var(--red);border-radius:10px;padding:10px 12px;font-size:13px;font-weight:700;margin-bottom:14px}
+.btn{display:inline-flex;align-items:center;gap:8px;border-radius:999px;padding:13px 22px;font-weight:900;font-size:11px;letter-spacing:.14em;text-transform:uppercase;border:1.5px solid #000;transition:.2s;background:#fff;color:#000}
+.btn:hover{transform:translateY(-2px)}
+.btn-b{background:#000;color:#fff}
+.btn-b:hover{background:#2a2a2a}
+.btn-full{width:100%;justify-content:center}
+.btn-sm{padding:9px 15px;font-size:10px}
+.btn-green{background:var(--green);border-color:var(--green);color:#fff}
+.btn-red{background:#fff;color:var(--red);border-color:var(--red)}
+.btn-red:hover{background:var(--red);color:#fff}
+.btn:disabled{opacity:.45;cursor:not-allowed;transform:none}
+
+/* Header admin */
+header.admin{background:#000;color:#fff;position:sticky;top:0;z-index:20}
+.admin-head{display:flex;align-items:center;justify-content:space-between;gap:16px;height:68px}
+.admin-head .left{display:flex;align-items:center;gap:16px}
+.admin-head img{width:52px;height:auto}
+.admin-head .t{font-weight:900;text-transform:uppercase;letter-spacing:.1em;font-size:14px}
+.admin-head .t small{display:block;font-size:9px;letter-spacing:.3em;color:rgba(255,255,255,.55);font-weight:700}
+.head-actions{display:flex;gap:9px;align-items:center}
+.btn-w{background:#fff;color:#000;border-color:#fff}
+.btn-ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.4)}
+.btn-ghost:hover{border-color:#fff}
+
+main{padding:30px 0 80px}
+h2.page{font-size:clamp(26px,4vw,40px);font-weight:900;text-transform:uppercase;letter-spacing:-.02em}
+.sub{color:var(--muted);font-size:14px;margin:4px 0 24px}
+.alert{background:#fff7e8;border:1.5px solid #e3b355;color:#7a5200;border-radius:14px;padding:15px 18px;font-size:13.5px;margin-bottom:22px}
+.alert b{text-transform:uppercase;font-size:11px;letter-spacing:.14em}
+
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:24px}
+.kpi{background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px}
+.kpi .lab{font-size:10px;font-weight:900;letter-spacing:.22em;text-transform:uppercase;color:var(--muted)}
+.kpi .val{font-size:clamp(22px,3vw,32px);font-weight:900;letter-spacing:-.02em;margin:8px 0 2px}
+.kpi .det{font-size:12.5px;color:var(--muted)}
+.kpi.alert-kpi{border-color:#e3b355;background:#fffaf0}
+
+.panel{background:#fff;border:1px solid var(--line);border-radius:18px;padding:24px;margin-bottom:22px}
+.panel h3{font-weight:900;text-transform:uppercase;letter-spacing:.06em;font-size:15px;margin-bottom:6px}
+.panel .hint{color:var(--muted);font-size:13px;margin-bottom:18px}
+.grid2{display:grid;grid-template-columns:1.15fr .85fr;gap:22px;align-items:start}
+
+/* Graphique 7 jours */
+.chart{display:flex;align-items:flex-end;gap:10px;height:180px;padding-top:16px;border-bottom:2px solid #000}
+.bar-col{flex:1;display:flex;flex-direction:column;align-items:center;gap:8px;height:100%;justify-content:flex-end}
+.bar{width:100%;max-width:46px;background:#000;border-radius:8px 8px 0 0;min-height:3px;transition:height .6s cubic-bezier(.2,.8,.2,1)}
+.bar.today{background:#000;outline:2px dashed #999;outline-offset:2px}
+.bar-lab{font-size:10px;font-weight:800;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+.bar-val{font-size:10px;font-weight:900;white-space:nowrap}
+
+/* Top produits */
+.prod-row{display:grid;grid-template-columns:1fr auto;gap:6px 14px;padding:11px 0;border-bottom:1px solid var(--line);font-size:13.5px}
+.prod-row:last-child{border-bottom:0}
+.prod-bar{grid-column:1/-1;height:6px;background:var(--paper);border-radius:99px;overflow:hidden}
+.prod-bar i{display:block;height:100%;background:#000;border-radius:99px}
+
+/* Commandes */
+.toolbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:16px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap}
+.tab{border:1.5px solid #000;background:#fff;border-radius:999px;padding:9px 16px;font-weight:900;font-size:10px;letter-spacing:.13em;text-transform:uppercase}
+.tab.active{background:#000;color:#fff}
+.tab .cnt{background:#000;color:#fff;border-radius:99px;padding:1px 7px;margin-left:5px;font-size:10px}
+.tab.active .cnt{background:#fff;color:#000}
+.search{border:1.5px solid #d7d7cf;border-radius:999px;padding:10px 16px;font-size:13.5px;min-width:210px}
+.search:focus{outline:none;border-color:#000}
+.order{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px;margin-bottom:13px}
+.order-top{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+.order-ref{font-weight:900;font-size:16px;letter-spacing:.03em}
+.order-date{color:var(--muted);font-size:12px;font-weight:700}
+.badge{display:inline-block;border-radius:999px;padding:5px 12px;font-size:9.5px;font-weight:900;letter-spacing:.16em;text-transform:uppercase}
+.st-en_attente{background:#fff3d6;color:var(--amber);border:1px solid #e3b355}
+.st-confirmee{background:#000;color:#fff}
+.st-expediee{background:#e8eef7;color:#2b5797;border:1px solid #b9cde8}
+.st-livree{background:#e3f4ea;color:var(--green);border:1px solid #a9d8bc}
+.st-annulee{background:#fdecea;color:var(--red);border:1px solid #f0b9b2;text-decoration:line-through}
+.order-meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin:14px 0;font-size:13px}
+.order-meta b{display:block;font-size:9.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);margin-bottom:3px}
+.order-items{border-top:1px dashed var(--line);padding-top:10px;font-size:13.5px}
+.order-items div{display:flex;justify-content:space-between;gap:12px;padding:3px 0}
+.order-total{display:flex;justify-content:space-between;align-items:center;margin-top:12px;padding-top:12px;border-top:2px solid #000}
+.order-total .t{font-weight:900;font-size:18px}
+.order-actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:14px}
+.empty{text-align:center;color:var(--muted);padding:44px 16px;background:#fff;border:1px dashed #cfcfc8;border-radius:16px}
+
+/* Stock */
+table.stock{width:100%;border-collapse:collapse;font-size:13.5px}
+table.stock th{text-align:left;font-size:9.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);padding:8px 6px;border-bottom:2px solid #000}
+table.stock td{padding:10px 6px;border-bottom:1px solid var(--line);vertical-align:middle}
+table.stock img{width:46px;height:46px;object-fit:contain;background:var(--paper);border-radius:8px}
+.qty-cell{display:inline-flex;align-items:center;gap:4px}
+.qty-cell button{width:30px;height:32px;border:1.5px solid #000;background:#fff;border-radius:9px;font-weight:900;font-size:15px}
+.qty-cell input{width:58px;height:32px;border:1.5px solid #d7d7cf;border-radius:9px;text-align:center;font-weight:900;font-size:14px}
+.low{color:var(--red);font-weight:900}
+.out{color:#fff;background:var(--red);border-radius:6px;padding:2px 7px;font-size:10px;font-weight:900;letter-spacing:.1em}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,80px);background:#000;color:#fff;border-radius:999px;padding:13px 22px;font-weight:800;font-size:13px;z-index:50;transition:transform .35s;max-width:92vw;text-align:center}
+.toast.show{transform:translate(-50%,0)}
+@media(max-width:900px){.kpis{grid-template-columns:1fr 1fr}.grid2{grid-template-columns:1fr}}
+@media(max-width:560px){.kpis{grid-template-columns:1fr}.stock-hide{display:none}.admin-head .t{display:none}}
+</style>
+</head>
+<body>
+
+<!-- LOGIN -->
+<div class="login-screen" id="loginScreen">
+  <form class="login-card" id="loginForm">
+    <img src="assets/logo-aftw.png" alt="AURAFORTHEWIN">
+    <h1>Administration</h1>
+    <p>Accès privé — tableau de bord AURAFORTHEWIN (AFTW)</p>
+    <div class="err" id="loginError" hidden></div>
+    <div class="f"><label for="loginUser">Nom d'utilisateur</label><input id="loginUser" type="text" autocomplete="username" required></div>
+    <div class="f"><label for="loginPass">Mot de passe (code personnel)</label><input id="loginPass" type="password" autocomplete="current-password" required></div>
+    <button class="btn btn-b btn-full" type="submit">Entrer dans le tableau de bord</button>
+    <p style="margin-top:16px;font-size:11.5px">🔒 Page protégée — les identifiants sont définis dans Cloudflare (secrets).</p>
+  </form>
+</div>
+
+<!-- DASHBOARD -->
+<div id="dashboard" hidden>
+  <header class="admin">
+    <div class="wrap admin-head">
+      <div class="left">
+        <img src="assets/logo-aftw-white.png" alt="Logo AURAFORTHEWIN">
+        <div class="t">Administration<small>Tableau de bord — AFTW</small></div>
+      </div>
+      <div class="head-actions">
+        <a class="btn btn-ghost btn-sm" href="/" style="text-decoration:none">← Voir la boutique</a>
+        <button class="btn btn-w btn-sm" id="logoutBtn" type="button">Déconnexion</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <h2 class="page">Tableau de bord</h2>
+    <p class="sub">Commandes, chiffre d'affaires et stock de la boutique — mis à jour automatiquement.</p>
+
+    <div class="alert" id="emailAlert" hidden>
+      <b>⚠ Notifications email non activées</b><br>
+      Les commandes arrivent bien ici, mais tu ne reçois pas encore l'email à chaque commande.
+      Ajoute le secret <code>RESEND_API_KEY</code> dans Cloudflare (voir le guide) pour activer les notifications sur ton email.
+    </div>
+
+    <div class="kpis">
+      <div class="kpi"><span class="lab">Chiffre d'affaires total</span><div class="val" id="kRevenue">—</div><div class="det" id="kRevenueDet">commandes validées, expédiées et livrées</div></div>
+      <div class="kpi"><span class="lab">En attente de validation</span><div class="val" id="kPending">—</div><div class="det" id="kPendingDet">—</div></div>
+      <div class="kpi"><span class="lab">Commandes aujourd'hui</span><div class="val" id="kToday">—</div><div class="det" id="kTodayDet">—</div></div>
+      <div class="kpi" id="kpiStock"><span class="lab">Stock</span><div class="val" id="kStock">—</div><div class="det" id="kStockDet">valeur du stock en FCFA</div></div>
+    </div>
+
+    <div class="grid2">
+      <section class="panel">
+        <h3>Chiffre d'affaires — 7 derniers jours</h3>
+        <p class="hint">Montants des commandes validées (confirmées, expédiées, livrées).</p>
+        <div class="chart" id="chart"></div>
+      </section>
+      <section class="panel">
+        <h3>Meilleures ventes</h3>
+        <p class="hint">Par produit, commandes validées uniquement.</p>
+        <div id="topProducts"><p class="hint">Aucune vente validée pour le moment.</p></div>
+      </section>
+    </div>
+
+    <section class="panel" style="padding:0;overflow:hidden">
+      <div style="padding:24px 24px 0">
+        <h3>Commandes</h3>
+        <p class="hint">Chaque nouvelle commande arrive ici (et par email). Valide-la dès que le paiement Wave est reçu : le stock est déjà déduit à la commande, il est rendu automatiquement si tu annules.</p>
+      </div>
+      <div style="padding:0 24px">
+        <div class="toolbar">
+          <div class="tabs" id="statusTabs"></div>
+          <input class="search" id="searchInput" type="search" placeholder="Rechercher (réf, nom, téléphone…)">
+        </div>
+      </div>
+      <div style="padding:0 24px 24px" id="ordersList"></div>
+    </section>
+
+    <section class="panel">
+      <h3>Gestion de stock</h3>
+      <p class="hint">Stock par pièce (toutes tailles confondues). Les commandes déduisent automatiquement, les annulations restituent. En dessous de 6 pièces, l'alerte s'affiche.</p>
+      <div style="overflow-x:auto">
+        <table class="stock">
+          <thead><tr><th>Pièce</th><th class="stock-hide">Prix</th><th>Stock</th><th class="stock-hide">Valeur</th><th></th></tr></thead>
+          <tbody id="stockBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <p style="text-align:center;color:var(--muted);font-size:12px">AURAFORTHEWIN (AFTW) — Administration privée · <span id="refreshInfo"></span></p>
+  </main>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const $ = s => document.querySelector(s);
+const fmt = n => Number(n||0).toLocaleString("fr-FR").replace(/\u202F/g," ") + " FCFA";
+const fmtDate = iso => new Date(iso).toLocaleString("fr-FR", {day:"2-digit",month:"2-digit",year:"numeric",hour:"2-digit",minute:"2-digit"});
+const esc = s => String(s??"").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const LABELS = {en_attente:"En attente", confirmee:"Confirmée (payée)", expediee:"Expédiée", livree:"Livrée", annulee:"Annulée"};
+const DELIV = {dakar:"Livraison — Dakar", hors:"Livraison — Hors Dakar", retrait:"Retrait sur rendez-vous"};
+let currentFilter = "toutes", allOrders = [], searchText = "";
+let toastTimer;
+function toast(msg){ const t=$("#toast"); t.textContent=msg; t.classList.add("show"); clearTimeout(toastTimer); toastTimer=setTimeout(()=>t.classList.remove("show"),2800); }
+async function api(path, opts={}){
+  const r = await fetch(path, {headers:{"Content-Type":"application/json"}, ...opts});
+  const data = await r.json().catch(()=>({}));
+  if(r.status===401){ showLogin("Session expirée — reconnecte-toi."); throw new Error("unauth"); }
+  if(!r.ok) throw new Error(data.error || "Erreur serveur");
+  return data;
+}
+function showLogin(msg){
+  $("#dashboard").hidden = true; $("#loginScreen").hidden = false;
+  if(msg){ const e=$("#loginError"); e.textContent=msg; e.hidden=false; }
+}
+function showDash(){ $("#loginScreen").hidden=true; $("#dashboard").hidden=false; loadAll(); }
+
+$("#loginForm").addEventListener("submit", async e => {
+  e.preventDefault();
+  const err = $("#loginError"); err.hidden = true;
+  try{
+    const r = await fetch("/api/admin/login", {method:"POST", headers:{"Content-Type":"application/json"}, body: JSON.stringify({user:$("#loginUser").value.trim(), password:$("#loginPass").value})});
+    const d = await r.json().catch(()=>({}));
+    if(!r.ok) throw new Error(d.error || "Identifiant ou mot de passe incorrect.");
+    showDash();
+  }catch(ex){ err.textContent = ex.message; err.hidden=false; }
+});
+$("#logoutBtn").addEventListener("click", async () => { await fetch("/api/admin/logout",{method:"POST"}).catch(()=>{}); showLogin(); });
+
+function renderTabs(stats){
+  const counts = stats ? stats.byStatus : {};
+  const tabs = [["toutes","Toutes", allOrders.length],["en_attente","À valider", counts.en_attente||0],["confirmee","Confirmées",counts.confirmee||0],["expediee","Expédiées",counts.expediee||0],["livree","Livrées",counts.livree||0],["annulee","Annulées",counts.annulee||0]];
+  $("#statusTabs").innerHTML = tabs.map(([k,l,c])=>`<button type="button" class="tab ${currentFilter===k?"active":""}" data-tab="${k}">${l}<span class="cnt">${c}</span></button>`).join("");
+  document.querySelectorAll("[data-tab]").forEach(b=>b.addEventListener("click",()=>{ currentFilter=b.dataset.tab; renderTabs(window.__stats); renderOrders(); }));
+}
+$("#searchInput").addEventListener("input", e=>{ searchText=e.target.value.toLowerCase(); renderOrders(); });
+
+function orderActions(o){
+  const B = (status,label,cls) => `<button type="button" class="btn ${cls} btn-sm" data-order="${o.ref}" data-status="${status}">${label}</button>`;
+  if(o.status==="en_attente") return B("confirmee","✓ Valider la commande","btn-b") + B("annulee","Annuler","btn-red");
+  if(o.status==="confirmee") return B("expediee","Marquer expédiée","btn-b") + B("annulee","Annuler","btn-red");
+  if(o.status==="expediee") return B("livree","Marquer livrée","btn-green");
+  if(o.status==="annulee") return B("en_attente","Réactiver (en attente)","btn");
+  return "";
+}
+function renderOrders(){
+  let list = allOrders;
+  if(currentFilter!=="toutes") list = list.filter(o=>o.status===currentFilter);
+  if(searchText) list = list.filter(o => (o.ref+" "+o.customer.name+" "+o.customer.phone+" "+(o.customer.city||"")).toLowerCase().includes(searchText));
+  const box = $("#ordersList");
+  if(!list.length){ box.innerHTML = `<div class="empty"><b>Aucune commande ici pour le moment.</b><br>Les nouvelles commandes de la boutique apparaîtront automatiquement.</div>`; return; }
+  box.innerHTML = list.map(o => `
+    <article class="order">
+      <div class="order-top">
+        <div><span class="order-ref">${esc(o.ref)}</span> <span class="order-date">· ${fmtDate(o.createdAt)}</span></div>
+        <span class="badge st-${o.status}">${LABELS[o.status]||o.status}</span>
+      </div>
+      <div class="order-meta">
+        <div><b>Cliente / client</b>${esc(o.customer.name)}<br>${esc(o.customer.phone)}</div>
+        <div><b>Livraison</b>${esc(DELIV[o.deliveryKey]||o.deliveryKey)}<br>${esc(o.customer.city||"—")} ${esc(o.customer.address||"")}</div>
+        <div><b>Paiement Wave</b>${esc(o.customer.waveRef||"Réf. non renseignée")}<br><span style="color:var(--muted)">${o.emailStatus==="envoye"?"✉ Email envoyé":o.emailStatus==="non_configuree"?"✉ Email non activé":"✉ "+esc(o.emailStatus||"")}</span></div>
+        ${o.customer.notes?`<div><b>Note</b>${esc(o.customer.notes)}</div>`:""}
+      </div>
+      <div class="order-items">
+        ${o.items.map(i=>`<div><span>${esc(i.name)} — Taille ${esc(i.size)} × ${i.qty}</span><span>${fmt(i.price*i.qty)}</span></div>`).join("")}
+      </div>
+      <div class="order-total"><span style="font-size:12px;color:var(--muted);font-weight:800;letter-spacing:.1em;text-transform:uppercase">Total (dont livraison ${fmt(o.deliveryFee)})</span><span class="t">${fmt(o.total)}</span></div>
+      <div class="order-actions">${orderActions(o)}</div>
+    </article>`).join("");
+  box.querySelectorAll("[data-order]").forEach(b=>b.addEventListener("click", async()=>{
+    const label = b.textContent;
+    if(b.dataset.status==="annulee" && !confirm("Annuler cette commande ? Le stock sera restitué.")) return;
+    b.disabled = true; b.textContent = "…";
+    try{
+      await api(`/api/admin/orders/${encodeURIComponent(b.dataset.order)}`, {method:"PATCH", body: JSON.stringify({status:b.dataset.status})});
+      toast("Commande " + b.dataset.order + " → " + (LABELS[b.dataset.status]));
+      loadAll();
+    }catch(e){ toast(e.message); b.disabled=false; b.textContent=label; }
+  }));
+}
+
+function renderStats(s){
+  window.__stats = s;
+  $("#kRevenue").textContent = fmt(s.revenue);
+  $("#kPending").textContent = s.ordersPending + " commande" + (s.ordersPending>1?"s":"");
+  $("#kPendingDet").textContent = fmt(s.pendingRevenue) + " en attente de validation";
+  $("#kToday").textContent = s.ordersToday;
+  $("#kTodayDet").textContent = fmt(s.revenueToday) + " aujourd'hui";
+  $("#kStock").textContent = s.lowStock.length ? s.lowStock.length + " alerte" + (s.lowStock.length>1?"s":"") : "OK";
+  $("#kStockDet").textContent = fmt(s.stockValue) + " de stock · " + s.lowStock.map(x=>x.name+" ("+x.qty+")").join(", ");
+  $("#kpiStock").classList.toggle("alert-kpi", s.lowStock.length>0);
+  $("#emailAlert").hidden = !!s.emailConfigured;
+  const max = Math.max(1, ...s.last7Days.map(d=>d.revenue));
+  $("#chart").innerHTML = s.last7Days.map(d=>{
+    const h = Math.max(2, Math.round(d.revenue/max*100));
+    const lab = new Date(d.date+"T12:00:00").toLocaleDateString("fr-FR",{weekday:"short"});
+    return `<div class="bar-col"><span class="bar-val">${d.revenue?Math.round(d.revenue/1000)+"k":""}</span><div class="bar ${d.date===new Date().toISOString().slice(0,10)?"today":""}" style="height:${d.revenue?h:2}%"></div><span class="bar-lab">${lab}</span></div>`;
+  }).join("");
+  const top = $("#topProducts");
+  if(s.perProduct.length){
+    const maxR = s.perProduct[0].revenue;
+    top.innerHTML = s.perProduct.map(p=>`<div class="prod-row"><span><b>${esc(p.name)}</b> · ${p.units} vendu${p.units>1?"s":""}</span><span><b>${fmt(p.revenue)}</b></span><span class="prod-bar"><i style="width:${Math.round(p.revenue/maxR*100)}%"></i></span></div>`).join("");
+  } else top.innerHTML = `<p class="hint">Aucune vente validée pour le moment.</p>`;
+  renderTabs(s);
+}
+
+function renderStock(rows){
+  $("#stockBody").innerHTML = rows.map(p=>`
+    <tr>
+      <td><div style="display:flex;align-items:center;gap:11px"><img src="assets/img/${p.id==="08" ? "08-redemption-longsleeve-front" : p.id+"-"+p.name.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")}.webp" alt="" onerror="this.style.visibility='hidden'"><span><b>${esc(p.name)}</b><br><small style="color:var(--muted)">N°${p.id} · ${p.sizes.join(", ")}</small></span></div></td>
+      <td class="stock-hide">${fmt(p.price)}</td>
+      <td><span class="qty-cell"><button type="button" data-delta="-1" data-id="${p.id}">−</button><input type="number" min="0" value="${p.qty}" data-qty="${p.id}" class="${p.qty===0?"low":""}"><button type="button" data-delta="1" data-id="${p.id}">+</button></span> ${p.qty===0?'<span class="out">RUPTURE</span>':p.qty<=5?'<span class="low">bas</span>':""}</td>
+      <td class="stock-hide">${fmt(p.qty*p.price)}</td>
+      <td><button type="button" class="btn btn-b btn-sm" data-save="${p.id}">Enregistrer</button></td>
+    </tr>`).join("");
+  document.querySelectorAll("[data-delta]").forEach(b=>b.addEventListener("click", async()=>{
+    const id=b.dataset.id, inp=document.querySelector(`[data-qty="${id}"]`);
+    try{ const r=await api("/api/admin/stock",{method:"POST",body:JSON.stringify({id,delta:+b.dataset.delta})}); inp.value=r.qty; toast("Stock mis à jour"); loadAll(true); }
+    catch(e){ toast(e.message); }
+  }));
+  document.querySelectorAll("[data-save]").forEach(b=>b.addEventListener("click", async()=>{
+    const id=b.dataset.save, inp=document.querySelector(`[data-qty="${id}"]`);
+    try{ await api("/api/admin/stock",{method:"POST",body:JSON.stringify({id,qty:+inp.value||0})}); toast("Stock enregistré"); loadAll(true); }
+    catch(e){ toast(e.message); }
+  }));
+}
+
+async function loadAll(silent){
+  try{
+    const [stats, orders, stock] = await Promise.all([api("/api/admin/stats"), api("/api/admin/orders"), api("/api/admin/stock")]);
+    allOrders = orders.orders || [];
+    renderStats(stats); renderOrders(); renderStock(stock.stock || []);
+    $("#refreshInfo").textContent = "dernière actualisation " + new Date().toLocaleTimeString("fr-FR");
+  }catch(e){ if(e.message!=="unauth" && !silent) toast(e.message); }
+}
+
+/* session au chargement */
+fetch("/api/admin/me").then(r=>{ if(r.ok) showDash(); }).catch(()=>{});
+setInterval(()=>{ if(!$("#dashboard").hidden) loadAll(true); }, 60000);
+</script>
+</body>
+</html>
