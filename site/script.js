@@ -165,7 +165,8 @@ document.addEventListener("keydown", e => { if(e.key==="Escape"){ closeModal(); 
 document.addEventListener("click", e => {
   const add = e.target.closest("[data-add]");
   if(add){ addToCart(add.dataset.add, selectedSize[add.dataset.add], 1); return; }
-  if(e.target.closest(".quick")) return; /* handled by view below */
+ const quick = e.target.closest(".quick");
+if(quick){ openModal(quick.dataset.view); return; }
   const view = e.target.closest("[data-view]");
   if(view){ openModal(view.dataset.view); return; }
   const sz = e.target.closest("[data-size]");
