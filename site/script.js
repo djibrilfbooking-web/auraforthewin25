@@ -66,7 +66,6 @@ function renderProducts(){
       </div>
       <div class="card-body">
         <h3>${esc(p.name)}</h3>
-        <p class="desc">${esc(p.desc)}</p>
         <div class="sizes" data-sizes="${p.id}">
           ${p.sizes.map(s=>`<button type="button" class="size ${s===selectedSize[p.id]?"sel":""}" data-size="${p.id}|${s}">${s}</button>`).join("")}
         </div>
